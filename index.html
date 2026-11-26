@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>たつき ポートフォリオ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: 採用担当が30秒で「何ができる人か」を掴める、きちんとした仕事の書類
+   IDEA ストア運営の工程表。仕入れから分析までを一本のラインで見せる業務フロー図
+   PICTURE コバルトの帯に、市場調査→仕入れ→ストア構築→LP→広告→分析の6駅が並ぶ工程ライン
+   COLOUR 白地、墨 #111、コバルト #1240e0 を面で、淡い #eef2ff の区画、夜は #0a0d18
+   TYPE Zen Kaku Gothic New 900 見出し + Noto Sans JP 本文
+   LAYOUT 上に名前と役割、その下に全幅の工程ライン。スマホは2列×3段に折り返す */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#111111,#eef0f6);--sub:light-dark(#4a4f5c,#a9b0c2);--blue:light-dark(#1240e0,#5b7bff);--pale:light-dark(#eef2ff,#141a30);--line:light-dark(#d9def0,#26304f);--onblue:#ffffff;--band:light-dark(#1240e0,#0f2a9e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav b{font-family:"Zen Kaku Gothic New",sans-serif;font-size:19px;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 2px}
+nav a:hover,nav a:focus-visible{color:var(--blue)}
+.hero{padding-bottom:28px}
+.hero h1{font-size:clamp(34px,5.4vw,52px);font-weight:900}
+.hero .role{font-size:clamp(17px,2vw,20px);font-weight:700;margin:14px 0 0;color:var(--blue)}
+.hero p.lead{max-width:44em;margin:14px 0 0;color:var(--sub);font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px;max-width:860px}
+.stats div{border-left:4px solid var(--blue);padding:4px 0 4px 14px}
+.stats b{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.2;white-space:nowrap}
+.stats span{font-size:14px;color:var(--sub)}
+.test{margin-top:22px;padding:20px;border-radius:14px;background:var(--pale)}
+.test h4{margin:0 0 6px;font-size:17px}
+.test .note{font-size:14px;color:var(--sub);margin:10px 0}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--sub);line-height:1.4;display:block}
+.funnel{display:grid;gap:8px}
+.fr{display:grid;grid-template-columns:9em minmax(0,1fr) 6.5em;align-items:center;gap:10px;font-size:14px}
+.fr i{display:block;height:16px;min-width:3px;background:var(--blue);border-radius:4px}
+.fr b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.fr{grid-template-columns:7.5em minmax(0,1fr) 5.5em;font-size:13px}}
+.flow{background:var(--band);color:var(--onblue)}
+.flow h2{font-size:20px;font-weight:700;margin-bottom:20px}
+.line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;position:relative}
+.line::before{content:"";position:absolute;left:4%;right:4%;top:46px;height:4px;background:rgba(255,255,255,.35);border-radius:2px}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.dot{width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.dot svg{width:46px;height:46px}
+.st b{font-size:17px}
+.st span{font-size:13px;line-height:1.55;opacity:.92}
+.sec h2{font-size:clamp(26px,3.4vw,36px);font-weight:900;margin-bottom:8px}
+.sec .intro{color:var(--sub);margin:0 0 28px;max-width:44em}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);padding:28px 0;border-top:1px solid var(--line)}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.meta h3{font-size:clamp(22px,2.6vw,28px);font-weight:900}
+.meta .kind{margin:8px 0 12px;color:var(--sub)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--pale);color:var(--blue);margin:0 6px 6px 0}
+.tag.now{background:var(--blue);color:#fff}
+.meta a.site{display:inline-block;margin-top:10px;font-weight:700;padding:10px 0}
+.body ul{margin:0;padding-left:1.2em}
+.body li{margin:0 0 8px}
+.body p{margin:0 0 12px}
+.lp{margin-top:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);max-width:460px}
+.lp .bar{display:flex;gap:6px;padding:9px 12px;background:var(--pale);border-bottom:1px solid var(--line)}
+.lp .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.lp ol{list-style:none;margin:0;padding:12px;display:grid;gap:8px}
+.lp li{border-radius:8px;padding:9px 12px;font-size:14px;line-height:1.4;display:flex;justify-content:space-between;gap:10px;background:var(--pale)}
+.lp li:first-child{background:var(--blue);color:#fff;padding-block:22px;font-weight:700}
+.lp li:last-child{background:var(--ink);color:var(--bg);font-weight:700;justify-content:center}
+.lp li em{font-style:normal;opacity:.75;font-size:13px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sk{background:var(--pale);border-radius:14px;padding:22px 24px}
+.sk h3{font-size:20px;font-weight:700;margin-bottom:10px}
+.sk ul{margin:0;padding-left:1.2em}
+.sk li{margin-bottom:6px}
+.tools{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tools span{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wk{border-top:4px solid var(--blue);padding-top:14px}
+.wk b{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:19px;margin-bottom:6px}
+.wk p{margin:0;color:var(--sub)}
+footer{background:var(--band);color:#fff}
+footer h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:10px}
+footer p{margin:0;max-width:44em;opacity:.95}
+footer small{display:block;margin-top:28px;opacity:.8;font-size:13px}
+@media(max-width:900px){.line{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}.line::before{display:none}.work{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.proj{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.line{grid-template-columns:repeat(2,minmax(0,1fr))}.dot{width:76px;height:76px}.dot svg{width:38px;height:38px}nav a{font-size:14px}nav .wrap{gap:12px}}
+@media(prefers-reduced-motion:no-preference){.dot{transition:transform .2s}.st:hover .dot{transform:translateY(-4px)}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b>たつき</b><a href="#works">実績</a><a href="#skills">できること</a><a href="#style">働き方</a><a href="#contact">連絡</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+<h1>たつき</h1>
+<p class="role">Shopify・EC運営／広告運用補助／AIクリエイティブ</p>
+<p class="lead">自分でShopifyストアを立ち上げ、商品選びから仕入れ、ストアと商品ページの制作、広告、数字の確認までを一人で回してきました。日本市場向けのECで身につけた実務を、運営チームのサポートで活かしたいと考えています。</p>
+<div class="stats" aria-label="広告運用の主な数字">
+<div><b>2.0〜3.5%</b><span>Meta広告の平均CTR</span></div>
+<div><b>約2.0</b><span>勝ち広告に絞った平均ROAS</span></div>
+<div><b>AI動画</b><span>Higgsfieldで広告動画を生成</span></div>
+</div>
+</div></header>
+
+<section class="band flow" aria-label="対応できる工程"><div class="wrap">
+<h2>ストア運営で手を動かしてきた工程</h2>
+<ol class="line">
+<li class="st"><div class="dot"><svg viewBox="0 0 48 48" fill="none" stroke="#1240e0" stroke-width="4" stroke-linecap="round"><circle cx="21" cy="21" r="12"/><path d="M30 30l10 10"/></svg></div><b>市場調査</b><span>競合サイト分析<br>Similarweb</span></li>
+<li class="st"><div class="dot"><svg viewBox="0 0 48 48" fill="none" stroke="#1240e0" stroke-width="4" stroke-linejoin="round"><path d="M8 16l16-8 16 8v18l-16 8-16-8z"/><path d="M8 16l16 8 16-8M24 24v18"/></svg></div><b>仕入れ</b><span>CJ Dropshipping<br>AliExpress</span></li>
+<li class="st"><div class="dot"><svg viewBox="0 0 48 48" fill="none" stroke="#1240e0" stroke-width="4" stroke-linejoin="round"><path d="M6 18l4-10h28l4 10"/><path d="M6 18h36v4a6 6 0 0 1-12 0 6 6 0 0 1-12 0 6 6 0 0 1-12 0z"/><path d="M10 26v14h28V26"/></svg></div><b>ストア構築</b><span>Shopify<br>商品登録・テーマ編集</span></li>
+<li class="st"><div class="dot"><svg viewBox="0 0 48 48" fill="none" stroke="#1240e0" stroke-width="4" stroke-linejoin="round"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M16 14h16M16 22h16M16 30h10" stroke-linecap="round"/></svg></div><b>商品ページ</b><span>LP構成設計<br>訴求・ペルソナ</span></li>
+<li class="st"><div class="dot"><svg viewBox="0 0 48 48" fill="none" stroke="#1240e0" stroke-width="4" stroke-linejoin="round"><path d="M8 20v8h8l16 10V10L16 20z"/><path d="M38 18a8 8 0 0 1 0 12" stroke-linecap="round"/></svg></div><b>広告</b><span>Meta広告<br>Googleショッピング</span></li>
+<li class="st"><div class="dot"><svg viewBox="0 0 48 48" fill="none" stroke="#1240e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40h32"/><path d="M12 32l9-9 7 6 12-14"/><path d="M34 15h6v6"/></svg></div><b>分析・改善</b><span>KPI設計<br>GA4・数値確認</span></li>
+</ol>
+</div></section>
+
+<section class="band sec" id="works"><div class="wrap">
+<h2>実績</h2>
+<p class="intro">いずれも自分で企画から運営まで担当しているプロジェクトです。</p>
+
+<article class="proj">
+<div class="meta">
+<h3>Heritage&amp;Co</h3>
+<p class="kind">日本市場向け「オールドマネー」系メンズファッションのShopifyストア</p>
+<span class="tag">ブランド企画</span><span class="tag">市場調査</span><span class="tag">広告設計</span><span class="tag">GMC対応</span><span class="tag now">立ち上げ段階</span>
+</div>
+<div class="body">
+<p>ブランドのコンセプトづくりから、事業計画書の作成まで一人で進めています。</p>
+<ul>
+<li>市場調査をもとに、CJ DropshippingとAliExpressを使った仕入れの流れを設計</li>
+<li>Googleショッピング広告・検索広告を段階的に広げる広告計画と、段階ごとのKPIを設定</li>
+<li>Similarwebで競合サイトの流入経路を分析し、GA4との数字の見え方の違いも整理</li>
+<li>Google Merchant Centerの審査に向けて、ストア名の表記ルールや商品情報（素材・原産国・在庫表示など）の整備に対応</li>
+</ul>
+</div>
+</article>
+
+<article class="proj">
+<div class="meta">
+<h3>SUTTO（猫背矯正サポーター）</h3>
+<p class="kind">商品1点に絞った単品ブランドのShopifyストア</p>
+<span class="tag">ペルソナ設計</span><span class="tag">LP構成</span><span class="tag">テーマ編集</span><span class="tag">Meta広告</span><span class="tag now">テスト配信済み</span>
+</div>
+<div class="body">
+<p>20代以上の女性、特にスマホを使う時間が長く猫背に悩む層をターゲットに設定。「服の下に着けても目立たない」ことを訴求の柱に置き、税込5,980円・送料無料で設計しました。商品ページはShopifyのテーマを直接編集して作っています。</p>
+<div class="lp" aria-label="設計した商品ページの構成">
+<div class="bar"><i></i><i></i><i></i></div>
+<ol>
+<li>ファーストビュー<em>3秒で自分向けと分かる</em></li>
+<li>ベネフィット<em>スペックより使った後の変化</em></li>
+<li>レビュー・評価<em>社会的証明</em></li>
+<li>着用イメージ<em>ビフォーアフター</em></li>
+<li>FAQ<em>配送日数・返品の不安を解消</em></li>
+<li>購入ボタン（複数箇所に配置）</li>
+</ol>
+</div>
+<div class="test">
+<h4>2026年11月 小規模テスト配信（Meta広告・11/18〜11/20）</h4>
+<p class="note">購入単価目標3,500円の広告セットで、少額配信して反応を確認しました。</p>
+<div class="kpi">
+<div><b>¥2,028</b><span>消化金額</span></div>
+<div><b>782</b><span>リーチ</span></div>
+<div><b>2.04%</b><span>CTR（すべて）</span></div>
+<div><b>¥101</b><span>CPC（リンククリック）</span></div>
+<div><b>¥2,074</b><span>CPM</span></div>
+<div><b>19</b><span>LPビュー</span></div>
+<div><b>¥107</b><span>LPビュー単価</span></div>
+<div><b>2</b><span>カート追加（Meta計測）</span></div>
+</div>
+<p class="note">同期間のストア側の流れ（Shopifyストア分析）</p>
+<div class="funnel">
+<div class="fr"><span>セッション</span><i style="width:100%"></i><b>56</b></div>
+<div class="fr"><span>カート追加</span><i style="width:5.35%"></i><b>3（5.35%）</b></div>
+<div class="fr"><span>チェックアウト到達</span><i style="width:3.57%"></i><b>2（3.57%）</b></div>
+<div class="fr"><span>購入</span><i style="width:0;min-width:0"></i><b>0</b></div>
+</div>
+<p class="note">セッションの約9割（56件中49件）がスマホからでした。カート追加まではつながった一方で購入はゼロだったため、チェックアウトでの離脱を次の改善点として確認しています。</p>
+</div>
+</div>
+</article>
+
+<article class="proj">
+<div class="meta">
+<h3>図解アニメの解説YouTube</h3>
+<p class="kind">AIで制作する、手描き風アニメーションの教育チャンネル</p>
+<span class="tag">AI画像生成</span><span class="tag">台本</span><span class="tag">プロンプト設計</span>
+</div>
+<div class="body">
+<p>テーマ出し、台本、画像プロンプト、タイトル・説明文などのメタデータまでを段階ごとに分けた制作フローを作りました。毎回同じ品質で量産できるよう、日本語のマスタープロンプトとして仕組み化しています。</p>
+</div>
+</article>
+</div></section>
+
+<section class="band sec" id="skills" style="background:var(--pale)"><div class="wrap">
+<h2>できること</h2>
+<p class="intro">実際に自分のストアで手を動かした範囲です。</p>
+<div class="skills">
+<div class="sk" style="background:var(--bg)"><h3>Shopify・EC運営</h3><ul><li>ストアの構築と初期設定</li><li>商品登録・商品情報の整備</li><li>テーマ編集による商品ページ・LP制作</li><li>Google Merchant Centerのポリシー対応</li></ul></div>
+<div class="sk" style="background:var(--bg)"><h3>広告運用補助</h3><ul><li>Meta広告の出稿・運用（平均CTR 2.0〜3.5%、勝ち広告に絞った平均ROAS 約2.0）</li><li>Googleショッピング・検索広告の計画づくり</li><li>段階ごとのKPI・目標の設定</li></ul></div>
+<div class="sk" style="background:var(--bg)"><h3>ECマーケティング</h3><ul><li>市場調査・商品リサーチ</li><li>競合サイトの流入分析</li><li>ターゲット・ペルソナ設計と訴求づくり</li></ul></div>
+<div class="sk" style="background:var(--bg)"><h3>AIクリエイティブ</h3><ul><li>Higgsfieldを使った広告用AI動画の生成</li><li>AIでの画像生成</li><li>用途に合わせたプロンプト設計と仕組み化</li><li>AIを使った文章・企画の下書き</li></ul></div>
+</div>
+<div class="tools" aria-label="使ったことのあるツール"><span>Shopify</span><span>Meta広告</span><span>Google Merchant Center</span><span>GA4</span><span>Similarweb</span><span>Higgsfield</span><span>CJ Dropshipping</span><span>AliExpress</span><span>Claude</span><span>Obsidian</span></div>
+</div></section>
+
+<section class="band sec" id="style"><div class="wrap">
+<h2>働き方</h2>
+<p class="intro">落ち着いて長く続けられる形で、チームの一員として貢献したいと考えています。</p>
+<div class="work">
+<div class="wk"><b>完全在宅</b><p>自宅のPC環境で作業します。</p></div>
+<div class="wk"><b>チャット中心</b><p>やり取りはテキストで、こまめに報告・相談します。</p></div>
+<div class="wk"><b>週2〜4日</b><p>平日の日中を中心に、シフトはご相談させてください。</p></div>
+</div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+<h2>ご連絡</h2>
+<p>ご連絡は、応募いただいた求人の応募フォームまたはメッセージ機能からお願いいたします。ストアの画面や制作物の詳細は、面談でもお見せできます。</p>
+<small>© たつき</small>
+</div></footer>
+
+</body>
+</html>
